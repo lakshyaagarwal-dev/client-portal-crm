@@ -1,0 +1,1 @@
+Save your required screenshots in this folder: client-dashboard.png, admin-dashboard.png, projects.png, documents.png, mobile-view.png. Capture them from the running application after opening index.html.

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Client Portal CRM - manage projects, documents, invoices and support in one place." />
+  <title>Northstar | Client Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-art">
+      <div class="brand brand-light"><span class="brand-mark">N</span><span>northstar<span class="brand-dot">.</span></span></div>
+      <div class="login-art-copy">
+        <span class="eyebrow">YOUR WORKSPACE, CONNECTED</span>
+        <h1>Good work happens<br><em>when we're in sync.</em></h1>
+        <p>One simple place to track progress, share files and keep every conversation moving.</p>
+        <div class="login-art-footer"><span class="avatar-stack"><i>JD</i><i>AM</i><i>SK</i></span><span>Trusted by teams that move work forward</span></div>
+      </div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+      <div class="login-grid"></div>
+    </div>
+    <div class="login-panel">
+      <div class="login-mobile-brand brand"><span class="brand-mark">N</span><span>northstar<span class="brand-dot">.</span></span></div>
+      <div class="login-form-wrap">
+        <span class="eyebrow">WELCOME BACK</span>
+        <h2>Sign in to your portal</h2>
+        <p class="muted">Enter your details to access your workspace.</p>
+        <form id="loginForm">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" value="client@northstar.demo" required />
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap"><input id="loginPassword" type="password" value="demo1234" required /><button type="button" class="show-password" id="togglePassword">Show</button></div>
+          <label for="loginRole">Sign in as</label>
+          <select id="loginRole"><option value="client">Client</option><option value="admin">Administrator</option></select>
+          <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+        </form>
+        <div class="demo-note"><span class="info-dot">i</span><div><strong>Demo access</strong><br>Use the pre-filled details. Select Administrator to explore the admin panel.</div></div>
+        <p class="login-terms">By continuing, you agree to our <a href="#" data-static-link>Terms</a> and <a href="#" data-static-link>Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand sidebar-brand"><span class="brand-mark">N</span><span>northstar<span class="brand-dot">.</span></span></div>
+      <div class="workspace-switch"><div class="workspace-icon">A</div><div><strong>Acme Studio</strong><small>Workspace</small></div><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Overview</button>
+        <button class="nav-item" data-page="projects"><span class="nav-icon">◫</span>Projects <span class="nav-count">3</span></button>
+        <button class="nav-item" data-page="documents"><span class="nav-icon">▤</span>Documents</button>
+        <button class="nav-item" data-page="support"><span class="nav-icon">◉</span>Support <span class="nav-count" id="ticketNavCount">2</span></button>
+        <button class="nav-item" data-page="invoices"><span class="nav-icon">▧</span>Invoices</button>
+        <button class="nav-item" data-page="messages"><span class="nav-icon">✉</span>Messages <span class="unread-dot"></span></button>
+      </nav>
+      <div class="nav-label admin-nav-label">MANAGEMENT</div>
+      <nav><button class="nav-item admin-only" data-page="admin"><span class="nav-icon">♙</span>Admin panel</button></nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Our team is one message away.</p><button data-page="support">Visit help centre <span>→</span></button></div>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">⚙</span>Settings</button>
+        <div class="user-mini"><div class="avatar avatar-purple" id="sideAvatar">JD</div><div class="user-mini-text"><strong id="sideName">Jordan Davis</strong><small id="sideRole">Client account</small></div><button class="more-btn" id="logoutBtn" title="Sign out">↗</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="crumbPage">Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="search-box"><span>⌕</span><input id="globalSearch" placeholder="Search anything..." /><kbd>⌘ K</kbd></div>
+          <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications">♧<i></i></button>
+          <div class="top-avatar" id="topAvatar">JD</div>
+        </div>
+      </header>
+      <section class="content" id="pageContent"></section>
+      <footer class="footer"><span>© 2026 Northstar Portal</span><span>Made for better collaboration <b>✦</b></span></footer>
+    </main>
+  </div>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <input type="file" id="hiddenFileInput" multiple hidden />
+  <script src="app.js"></script>
+</body>
+</html>
